@@ -1,144 +1,64 @@
-# TrueNAS Apps Catalog
+# Pandia TrueNAS Apps Catalog
 
-This repository contains the Docker-Compose based App catalog used by TrueNAS systems to render and update the Apps catalog.
+Custom TrueNAS app catalog forked from [truenas/apps](https://github.com/truenas/apps).
 
-![image](https://github.com/user-attachments/assets/2f00c325-9d6a-46ff-8162-a080fd8a156a)
+This repository contains Docker Compose-based app definitions for use with TrueNAS SCALE 25.x (Electric Eel+).
 
-## Deprecating Apps, Features, Configuration or Functionality
+## Apps
 
-When an `App`, `Feature`, `Configuration` or `Functionality` is deprecated, it will be marked as such.
+### Stable Train (iX-maintained examples)
 
-On an already installed app, you will see a deprecation notice in the `Notes` card in the TrueNAS UI.
+| App | Description |
+|-----|-------------|
+| **plex** | Media server for streaming movies, TV, and music |
+| **nextcloud** | Self-hosted productivity platform (with PostgreSQL) |
+| **minio** | S3-compatible object storage |
+| **ix-app** | Generic custom container template |
 
-In the scenario that a whole app is deprecated (not just a configuration option).
-The deprecation notice will also be visible in the `Discover` tab of the TrueNAS UI, next to the app's title.
+### Community Train
 
-**The deprecation period is 3 months.**
+| App | Description |
+|-----|-------------|
+| **jellyfin** | Free media server |
+| **audiobookshelf** | Self-hosted audiobook and podcast server |
+| **metube** | YouTube video downloader |
 
-After the deprecation period, the app, feature, configuration or functionality will be removed.
+## Adding Custom Apps
 
-## Contributing Applications
+Follow the patterns in the example apps above. Each app needs:
 
-The Apps catalog is open for contributions! We provide instructions on how to locally develop and test new applications in our [contributors guide](CONTRIBUTIONS.md).
+```
+ix-dev/{train}/{app-name}/
+├── app.yaml              # App metadata (version, categories, capabilities)
+├── ix_values.yaml        # Default values (images, ports, container names)
+├── questions.yaml        # UI form schema (groups → questions → variables)
+├── item.yaml             # Version tracking
+├── README.md             # Short description
+├── app_migrations.yaml   # Migration rules (if upgrading from older versions)
+├── migrations/           # Migration scripts
+└── templates/
+    ├── docker-compose.yaml          # Jinja2 template using library functions
+    └── test_values/
+        └── basic-values.yaml        # CI test configuration
+```
 
-Questions on the development of applications? Please head over to our [discussions](https://github.com/truenas/apps/discussions) page to ask questions and collaborate with other App Developers.
+The `library/` directory contains shared Python modules for rendering
+Docker Compose configurations (storage, networking, healthchecks, database deps, etc.).
 
-## Parity Status with Legacy K3's truenas/charts (100% 🚀)
+## Upstream Sync
 
-<details>
-<summary>Show Apps List</summary>
+This is a fork of `truenas/apps`. To pull upstream changes:
 
-| App                  | Train      | Added | Migrated                                                             |
-| -------------------- | ---------- | ----- | -------------------------------------------------------------------- |
-| collabora            | charts     | ✅    | ✅                                                                   |
-| diskoverdata         | charts     | ✅    | ✅                                                                   |
-| elastic-search       | charts     | ✅    | ✅                                                                   |
-| emby                 | charts     | ✅    | ✅                                                                   |
-| home-assistant       | charts     | ✅    | ✅ - [Manual steps needed](https://github.com/truenas/apps/pull/492) |
-| ix-chart             | charts     | ✅    | ✅                                                                   |
-| minio                | charts     | ✅    | ✅                                                                   |
-| netdata              | charts     | ✅    | ✅                                                                   |
-| nextcloud            | charts     | ✅    | ✅                                                                   |
-| photoprism           | charts     | ✅    | ✅                                                                   |
-| plex                 | charts     | ✅    | ✅                                                                   |
-| pihole               | charts     | ✅    | ✅                                                                   |
-| prometheus           | charts     | ✅    | ✅                                                                   |
-| storj                | charts     | ✅    | ✅                                                                   |
-| syncthing            | charts     | ✅    | ✅                                                                   |
-| wg-easy              | charts     | ✅    | ✅                                                                   |
-| actual-budget        | community  | ✅    | ✅                                                                   |
-| adguard-home         | community  | ✅    | ✅                                                                   |
-| audiobookshelf       | community  | ✅    | ✅                                                                   |
-| autobrr              | community  | ✅    | ✅                                                                   |
-| bazarr               | community  | ✅    | ✅                                                                   |
-| briefkasten          | community  | ✅    | ✅                                                                   |
-| castopod             | community  | ✅    | ✅                                                                   |
-| chia                 | community  | ✅    | ✅                                                                   |
-| clamav               | community  | ✅    | ✅                                                                   |
-| cloudflared          | community  | ✅    | ✅                                                                   |
-| dashy                | community  | ✅    | ✅                                                                   |
-| deluge               | community  | ✅    | ✅                                                                   |
-| ddns-updater         | community  | ✅    | ✅                                                                   |
-| distribution         | community  | ✅    | ✅                                                                   |
-| drawio               | community  | ✅    | ✅                                                                   |
-| filebrowser          | community  | ✅    | ✅                                                                   |
-| firefly-iii          | community  | ✅    | ✅                                                                   |
-| flame                | community  | ✅    | ✅                                                                   |
-| freshrss             | community  | ✅    | ✅                                                                   |
-| frigate              | community  | ✅    | ✅                                                                   |
-| fscrawler            | community  | ✅    | ✅                                                                   |
-| gitea                | community  | ✅    | ✅                                                                   |
-| handbrake            | community  | ✅    | ✅                                                                   |
-| grafana              | community  | ✅    | ✅                                                                   |
-| homarr               | community  | ✅    | ✅                                                                   |
-| homer                | community  | ✅    | ✅                                                                   |
-| homepage             | community  | ✅    | ✅                                                                   |
-| immich               | community  | ✅    | ✅                                                                   |
-| invidious            | community  | ✅    | ✅                                                                   |
-| ipfs                 | community  | ✅    | ✅                                                                   |
-| jellyfin             | community  | ✅    | ✅                                                                   |
-| jellyseerr           | community  | ✅    | ✅                                                                   |
-| jenkins              | community  | ✅    | ✅                                                                   |
-| joplin               | community  | ✅    | ✅                                                                   |
-| kapowarr             | community  | ✅    | ✅                                                                   |
-| kavita               | community  | ✅    | ✅                                                                   |
-| komga                | community  | ✅    | ✅                                                                   |
-| lidarr               | community  | ✅    | ✅                                                                   |
-| linkding             | community  | ✅    | ✅                                                                   |
-| listmonk             | community  | ✅    | ✅                                                                   |
-| logseq               | community  | ✅    | ✅                                                                   |
-| mealie               | community  | ✅    | ✅                                                                   |
-| metube               | community  | ✅    | ✅                                                                   |
-| minecraft            | community  | ✅    | ✅                                                                   |
-| mineos               | community  | ✅    | ✅                                                                   |
-| mumble               | community  | ✅    | ✅                                                                   |
-| n8n                  | community  | ✅    | ✅                                                                   |
-| navidrome            | community  | ✅    | ✅                                                                   |
-| nginx-proxy-manager  | community  | ✅    | ✅                                                                   |
-| netbootxyz           | community  | ✅    | ✅                                                                   |
-| node-red             | community  | ✅    | ✅                                                                   |
-| odoo                 | community  | ✅    | ✅                                                                   |
-| omada-controller     | community  | ✅    | ✅                                                                   |
-| organizr             | community  | ✅    | ✅                                                                   |
-| overseerr            | community  | ✅    | ✅                                                                   |
-| palworld             | community  | ✅    | ✅                                                                   |
-| paperless-ngx        | community  | ✅    | ✅                                                                   |
-| passbolt             | community  | ✅    | ✅                                                                   |
-| pgadmin              | community  | ✅    | ✅                                                                   |
-| pigallery2           | community  | ✅    | ✅                                                                   |
-| piwigo               | community  | ✅    | ✅                                                                   |
-| planka               | community  | ✅    | ✅                                                                   |
-| plex-auto-languages  | community  | ✅    | ✅                                                                   |
-| prowlarr             | community  | ✅    | ✅                                                                   |
-| radarr               | community  | ✅    | ✅                                                                   |
-| qbittorrent          | community  | ✅    | ✅                                                                   |
-| readarr              | community  | ✅    | ✅                                                                   |
-| recyclarr            | community  | ✅    | ✅                                                                   |
-| redis                | community  | ✅    | ✅                                                                   |
-| roundcube            | community  | ✅    | ✅                                                                   |
-| rsyncd               | community  | ✅    | ✅                                                                   |
-| rust-desk            | community  | ✅    | ✅                                                                   |
-| sabnzbd              | community  | ✅    | ✅                                                                   |
-| searxng              | community  | ✅    | ✅                                                                   |
-| sftpgo               | community  | ✅    | ✅                                                                   |
-| sonarr               | community  | ✅    | ✅                                                                   |
-| tailscale            | community  | ✅    | ✅ - [Manual steps needed](https://github.com/truenas/apps/pull/641) |
-| tautulli             | community  | ✅    | ✅                                                                   |
-| tdarr                | community  | ✅    | ✅                                                                   |
-| terraria             | community  | ✅    | ✅                                                                   |
-| tftpd-hpa            | community  | ✅    | ✅                                                                   |
-| tiny-media-manager   | community  | ✅    | ✅                                                                   |
-| transmission         | community  | ✅    | ✅                                                                   |
-| twofactor-auth       | community  | ✅    | ✅                                                                   |
-| unifi-controller     | community  | ✅    | ✅                                                                   |
-| unifi-protect-backup | community  | ✅    | ✅                                                                   |
-| vaultwarden          | community  | ✅    | ✅                                                                   |
-| vikunja              | community  | ✅    | ✅                                                                   |
-| webdav               | community  | ✅    | ✅                                                                   |
-| whoogle              | community  | ✅    | ✅                                                                   |
-| wordpress            | community  | ✅    | ✅                                                                   |
-| zerotier             | community  | ✅    | ✅                                                                   |
-| minio                | enterprise | ✅    | ✅                                                                   |
-| syncthing            | enterprise | ✅    | ✅                                                                   |
+```bash
+git remote add upstream https://github.com/truenas/apps.git
+git fetch upstream master
+git merge upstream/master  # resolve conflicts as needed
+```
 
-</details>
+## Original Documentation
+
+See [CONTRIBUTIONS.md](CONTRIBUTIONS.md) for the full contributor guide from the upstream project.
+
+## License
+
+See [LICENSE](LICENSE) for details.

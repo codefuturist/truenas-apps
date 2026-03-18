@@ -1,8 +1,0 @@
-categories:
-- monitoring
-icon_url: https://media.sys.truenas.net/apps/prometheus/icons/icon.png
-screenshots:
-- https://media.sys.truenas.net/apps/prometheus/screenshots/screenshot1.png
-tags:
-- metrics
-- prometheus
